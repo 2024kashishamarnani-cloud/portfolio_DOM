@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Kashish Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        h2 {
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>DOM Manipulation Demo</h3>
+
+<p id="text">This text will change.</p>
+<button onclick="changeText()">Change Text</button>
+
+<hr>
+
+<ul id="list"></ul>
+<button onclick="addItem()">Add Item</button>
+<button onclick="removeItem()">Remove Last Item</button>
+
+<hr>
+
+<h4>Change Background</h4>
+<button onclick="changeColor('lightblue')">Blue</button>
+<button onclick="changeColor('lightgreen')">Green</button>
+<button onclick="changeColor('lightpink')">Pink</button>
+
+
+<header>
+    <h1 style="font-size: 40px;">Kashish Amarnani</h1> <!-- Inline CSS -->
+    <p>Creative Student | Future Developer</p>
+</header>
+
+<section class="hero">
+    <div class="profile-box">
+       <img src="profile.jpeg" class="photo">    
+
+        <div class="about">
+            <h2>About Me</h2>
+            <p>
+                I’m passionate about creativity, technology, and building things that look
+                beautiful and work smoothly. My goal is to grow into a confident developer
+                who designs clean, modern web experiences.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="cards">
+
+    <div class="card">
+        <h2>Hobbies</h2>
+        <p>Designing, Music, Exploring new tech, Journaling</p>
+    </div>
+
+    <div class="card">
+        <h2>Passion</h2>
+        <p>Creating digital experiences that feel modern and elegant.</p>
+    </div>
+
+    <div class="card">
+        <h2>Past Work</h2>
+        <p>Academic web projects and beginner frontend experiments.</p>
+    </div>
+
+    <div class="card">
+        <h2>Social Life</h2>
+        <p>College events, teamwork, and creative collaborations.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>
+        Connect:
+        <a href="#">Instagram</a> |
+        <a href="#">LinkedIn</a>
+    </p>
+</footer>
+<script>
+function changeText() {
+    document.getElementById("text").innerText =
+        "The paragraph text has been changed!";
+}
+
+let count = 1;
+
+function addItem() {
+    let li = document.createElement("li");
+    li.innerText = "Item " + count++;
+    document.getElementById("list").appendChild(li);
+}
+
+function removeItem() {
+    let list = document.getElementById("list");
+    if (list.lastChild) {
+        list.removeChild(list.lastChild);
+    }
+}
+
+function changeColor(color) {
+    document.body.style.backgroundColor = color;
+}
+</script>
+
+</body>
+</html>
